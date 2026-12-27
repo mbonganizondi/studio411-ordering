@@ -11,14 +11,14 @@ import { chooseLocation, toggleFavourite } from "@/app/(shop)/actions";
 
 export function CartLink({ locationId }: { locationId: string }) {
   const { count } = useCart(locationId);
-  return <Link href="/cart" className="btn btn-main btn-sm px-3 sm:px-4" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}><ShoppingBag size={18} aria-hidden /> <span className={`tabular-nums ${count ? "" : "hidden sm:inline"}`}>{count || "Cart"}</span></Link>;
+  return <Link href="/cart" className="btn btn-yolk btn-sm px-3 sm:px-4" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}><ShoppingBag size={18} aria-hidden /> <span className={`tabular-nums ${count ? "" : "hidden sm:inline"}`}>{count || "Cart"}</span></Link>;
 }
 /** Phone only: keeps the way to checkout in thumb reach. */
 export function StickyCart({ locationId }: { locationId: string }) {
   const { count, subtotal } = useCart(locationId), path = usePathname();
   if (!count || /^\/(cart|checkout|pay|order)/.test(path)) return null;
-  return <div className="sticky bottom-0 z-30 border-t-8 border-ink bg-yolk px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
-    <Link href="/cart" className="btn btn-main w-full justify-between"><span>View cart ({count})</span><span>{rand(subtotal)}</span></Link></div>;
+  return <div className="sticky bottom-0 z-30 bg-ink px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 md:hidden">
+    <Link href="/cart" className="btn btn-yolk w-full justify-between"><span>View cart ({count})</span><span>{rand(subtotal)}</span></Link></div>;
 }
 export function Stepper({ value, onChange, min = 1, label }: { value: number; onChange: (n: number) => void; min?: number; label: string }) {
   return <div className="inline-flex items-center rounded-sm border-2 border-ink bg-white" role="group" aria-label={label}>
@@ -36,19 +36,19 @@ export function AddButton({ product: p, locationId }: { product: Product; locati
     {done ? <><Check size={17} aria-hidden /> Added</> : <><Plus size={17} aria-hidden /> Add</>}</button>;
 }
 export function Price({ p, className = "" }: { p: Product; className?: string }) {
-  const special = p.effective_cents < p.price_cents;
-  return <span className={`font-bold tabular-nums ${className}`}>{special && <><span className="sr-only">Was </span><s className="mr-1.5 font-normal text-ink-soft">{rand(p.price_cents)}</s><span className="sr-only">Now </span></>}<span className={special ? "text-chilli" : ""}>{rand(p.effective_cents)}</span></span>;
+  const special = p.effective_cents < p.price_cents, from = p.groups.some((g) => g.min > 0 && g.options.some((o) => o.price_cents > 0));
+  return <span className={`font-bold tabular-nums ${className}`}>{from && <span className="font-normal">From </span>}{special && <><span className="sr-only">Was </span><s className="mr-1.5 font-normal text-ink-soft">{rand(p.price_cents)}</s><span className="sr-only">Now </span></>}<span className={special ? "text-chilli" : ""}>{rand(p.effective_cents)}</span></span>;
 }
 export function FoodImage({ p, sizes, priority, className = "" }: { p: Product; sizes: string; priority?: boolean; className?: string }) {
   const i = p.images[0];
-  return <div className={`relative aspect-square overflow-hidden bg-yolk ${className}`}>{i && <Image src={i.url} alt={i.alt ?? p.name} fill sizes={sizes} priority={priority} className={`object-cover ${p.sold_out ? "opacity-55 grayscale" : ""}`} />}</div>;
+  return <div className={`relative aspect-square overflow-hidden bg-mist ${className}`}>{i && <Image src={i.url} alt={i.alt ?? p.name} fill sizes={sizes} priority={priority} className={`object-cover ${p.sold_out ? "opacity-55 grayscale" : ""}`} />}{className.includes("counter") && <span aria-hidden className="plank absolute inset-x-0 bottom-0 h-[9px]" />}</div>;
 }
 export function ProductCard({ p, locationId, sizes = "(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw", priority }: { p: Product; locationId: string; sizes?: string; priority?: boolean }) {
   return <article className="group relative flex h-full flex-col">
     <FoodImage p={p} sizes={sizes} priority={priority} className="counter" />
     <div className="flex flex-1 flex-col pt-3">
       <h3><Link href={`/menu/${p.slug}`} className="after:absolute after:inset-0 group-hover:underline decoration-2 underline-offset-4">{p.name}</Link></h3>
-      {p.is_sample && <p className="mt-1 text-sm text-ink-soft">Sample item</p>}
+      {p.is_sample && <p className="mt-1 text-sm text-ink-soft">Demo price</p>}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2"><Price p={p} /><AddButton product={p} locationId={locationId} /></div>
     </div></article>;
 }

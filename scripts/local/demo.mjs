@@ -1,12 +1,13 @@
 // npm run demo — the whole platform on your computer, no accounts needed. Data is kept in .local/ (delete it to start again).
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { startLocalSupabase, DEMO_TWEAKS, PUBLISHABLE_KEY, SECRET_KEY } from "./supabase.mjs";
 mkdirSync(".local", { recursive: true });
 const sb = await startLocalSupabase({ port: 54321, dataDir: ".local/db" });
 const [{ n }] = await sb.sql("select count(*)::int n from public.staff");
 if (!n) {
   await sb.exec(DEMO_TWEAKS);
+  await sb.exec(readFileSync("supabase/demo-content.sql", "utf8"));
   const u = await sb.createUser({ email: "owner@demo.local", password: "demo-owner-411" });
   await sb.sql("insert into public.staff(user_id,role_key,display_name,email) values($1,'owner','Demo owner',$2)", [u.id, u.email]);
 }

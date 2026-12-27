@@ -12,24 +12,23 @@ export default async function Home() {
   if (!l) return <div className="wrap py-24"><h1>We&apos;re not taking online orders yet</h1><p className="mt-4">Check back soon.</p></div>;
   const specials = s.products.filter((p) => p.effective_cents < p.price_cents), featured = s.products.filter((p) => p.is_featured), popular = s.products.filter((p) => p.is_popular && !p.is_featured).slice(0, 5);
   const cats = s.categories.map((c) => ({ ...c, items: s.products.filter((p) => p.category_id === c.id) })).filter((c) => c.items.length);
-  const hero = featured[0]?.images[0], cut = hero?.is_placeholder ? "/food/chicken-grain-bowl-cut.webp" : null;
+  const brand = s.settings.brand, hero = brand?.hero_image ?? featured[0]?.images[0]?.url;
   return <>
-    <section className="overflow-hidden bg-yolk"><div className="wrap relative grid items-end md:grid-cols-[1.05fr_1fr]">
-      <div className="relative z-10 pb-6 pt-9 md:pb-20 md:pt-20">
-        <h1 className="max-w-[13ch] text-[clamp(2.7rem,1.6rem+4.4vw,5rem)]" style={{ fontStretch: "125%", lineHeight: .95 }}>{s.settings.brand?.tagline}</h1>
-        <p className="mt-5 max-w-[34ch] text-lg">Meals, smoothies and coffee from our kitchen in {l.suburb}. Delivered or ready to collect.</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/menu" className="btn btn-main min-h-14 px-8 text-lg">Order now</Link>
-          <p className="text-[.95rem] font-semibold leading-snug">{state("Delivery", l.delivery)}<br />{state("Collection", l.collection)}</p></div>
+    <section className="bg-ink text-white"><div className="grid md:min-h-[34rem] md:grid-cols-[1.05fr_1fr]">
+      <div className="edge flex flex-col justify-center py-9 md:py-16">
+        <h1 className="max-w-[12ch] text-[clamp(2.9rem,1.7rem+4.6vw,5.4rem)] leading-[.96]">{brand?.tagline}</h1>
+        <p className="mt-5 max-w-[36ch] text-lg text-white/90">{brand?.intro ?? `Meals, smoothies and coffee from our kitchen in ${l.suburb}.`}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3"><Link href="/menu" className="btn btn-yolk min-h-14 px-8 text-lg">Order now</Link>
+          <p className="font-medium leading-snug">{state("Delivery", l.delivery)}<br />{state("Collection", l.collection)}</p></div>
       </div>
-      <div className="relative -mb-[24%] aspect-square w-[112%] justify-self-center md:-mb-[13%] md:w-[116%] md:justify-self-start">
-        <Image src={cut ?? hero?.url ?? "/food/egg-avo-bowl-cut.webp"} alt={hero?.alt ?? ""} fill priority sizes="(min-width:768px) 50vw, 112vw" className={cut || !hero ? "object-contain" : "object-cover"} /></div>
-    </div><div className="relative h-4 bg-ink md:h-5" /></section>
+      {hero && <div className="relative aspect-[5/4] md:aspect-auto"><Image src={hero} alt="Trays of freshly cooked food, ready to go out" fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_70%]" /></div>}
+    </div><div aria-hidden className="plank h-5 md:h-7" /></section>
 
     <nav className="border-b border-line" aria-label="Food categories"><ul className="wrap no-bar flex gap-2 overflow-x-auto py-4">{cats.map((c) => <li key={c.id}><Link href={`/menu#${c.slug}`} className="btn btn-line btn-sm whitespace-nowrap">{c.name}</Link></li>)}</ul></nav>
 
-    {s.banners.length > 0 && <section className="wrap pt-8" aria-label="Announcements"><ul className="grid gap-3 md:grid-cols-2">{s.banners.map((b) => <li key={b.id} className="border-l-8 border-chilli bg-mist p-5"><h2 className="text-xl">{b.title}</h2>{b.body && <p className="mt-1">{b.body}</p>}{b.link_url && <Link className="link mt-2 inline-block" href={b.link_url}>{b.link_label || "See more"}</Link>}</li>)}</ul></section>}
+    {s.banners.length > 0 && <section className="wrap pt-8" aria-label="Announcements"><ul className="grid gap-3 md:grid-cols-2">{s.banners.map((b) => <li key={b.id} className="border-l-8 border-chilli bg-mist p-5 md:col-span-2"><h2 className="text-xl">{b.title}</h2>{b.body && <p className="mt-1">{b.body}</p>}{b.link_url && <Link className="link mt-2 inline-block" href={b.link_url}>{b.link_label || "See more"}</Link>}</li>)}</ul></section>}
 
-    {featured.length > 0 && <section className="wrap pt-12 md:pt-16"><div className="mb-6 flex items-end justify-between gap-4"><h2>Start with one of these</h2><Link className="link shrink-0" href="/menu">Full menu</Link></div>
+    {featured.length > 0 && <section className="wrap pt-12 md:pt-16"><div className="mb-6 flex items-end justify-between gap-4"><h2>Freshest from the kitchen</h2><Link className="link shrink-0" href="/menu">Full menu</Link></div>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">{featured.slice(0, 4).map((p) => <li key={p.id}><ProductCard p={p} locationId={l.id} /></li>)}</ul></section>}
 
     {specials.length > 0 && <section className="mt-14 bg-ink text-white md:mt-20"><div className="wrap grid gap-8 py-10 md:grid-cols-[1fr_2fr] md:py-14"><h2 className="text-yolk">Today&apos;s specials</h2>
@@ -42,9 +41,10 @@ export default async function Home() {
         <p className="mt-4 border-t border-line pt-4">Collecting is free, from {[l.address, l.suburb].filter(Boolean).join(", ")}.</p></div></section>
     </div>
 
-    {s.testimonials.length > 0 && <section className="mt-16 bg-mist md:mt-24"><ul className="wrap no-bar flex snap-x gap-10 overflow-x-auto py-12 md:py-16">{s.testimonials.map((t) => <li key={t.id} className="w-full max-w-3xl shrink-0 snap-start"><blockquote className="text-[clamp(1.5rem,1.2rem+1.6vw,2.4rem)] font-bold leading-tight tracking-tight" style={{ fontStretch: "112%" }}>&ldquo;{t.quote}&rdquo;</blockquote><p className="mt-4">{t.author}{t.source && <span className="text-ink-soft">, {t.source}</span>}</p></li>)}</ul></section>}
+    {s.testimonials.length > 0 && <section className="mt-16 bg-mist md:mt-24"><ul className="wrap no-bar flex snap-x gap-10 overflow-x-auto py-12 md:py-16">{s.testimonials.map((t) => <li key={t.id} className="w-full max-w-3xl shrink-0 snap-start"><blockquote className="text-[clamp(1.5rem,1.2rem+1.6vw,2.4rem)] font-medium leading-tight tracking-tight">&ldquo;{t.quote}&rdquo;</blockquote><p className="mt-4">{t.author}{t.source && <span className="text-ink-soft">, {t.source}</span>}</p></li>)}</ul></section>}
 
-    {(l.whatsapp || l.email) && <section className="wrap pt-14"><div className="grid items-center gap-5 bg-yolk p-7 md:grid-cols-[2fr_1fr] md:p-10"><div><h2>Feeding a crew or an office?</h2><p className="mt-2 max-w-prose">We cater for companies, film sets and private functions. Tell us the date and how many people.</p></div>
-      <a className="btn btn-main md:justify-self-end" href={l.whatsapp ? waLink(l.whatsapp, "Hi Studio411, I'd like a catering quote.") : `mailto:${l.email}?subject=Catering%20enquiry`}>Ask for a quote</a></div></section>}
+    {(l.whatsapp || l.email) && <section className="mt-16 bg-ink text-white"><div className="grid md:grid-cols-[1.7fr_1fr]">{brand?.catering_image && <div className="relative aspect-[4/3] md:order-2 md:aspect-auto md:min-h-[26rem]"><Image src={brand.catering_image} alt="A Studio411 buffet with salads and layered desserts" fill sizes="(min-width:768px) 36vw, 100vw" className="object-cover object-[50%_75%]" /></div>}
+      <div className="edge flex flex-col justify-center py-10 md:py-16"><h2>Feeding a crew or an office?</h2><p className="mt-3 max-w-prose text-white/90">We cater for film sets, companies and private functions. Tell us the date and how many people.</p>
+      <p className="mt-6"><a className="btn btn-yolk" href={l.whatsapp ? waLink(l.whatsapp, "Hi Studio411, I'd like a catering quote.") : `mailto:${l.email}?subject=Catering%20enquiry`}>Ask for a quote</a></p></div></div></section>}
   </>;
 }

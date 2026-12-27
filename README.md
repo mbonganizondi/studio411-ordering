@@ -28,7 +28,8 @@ The demo runs the real database rules on your computer and keeps its data in `.l
 | `src/app/globals.css` | Brand colours and type, all in one place |
 | `src/components/shop/brand.tsx` | The logo. Replace its contents with the real one |
 | `supabase/migrations` | Database, business rules and security |
-| `supabase/seed.sql` | Starting content, marked as samples |
+| `supabase/seed.sql` | Generic starting content, also used by the tests |
+| `supabase/demo-content.sql` | Studio411's menu, prices and photos from its Instagram pages |
 
 ## Guides
 

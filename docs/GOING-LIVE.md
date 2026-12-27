@@ -3,7 +3,7 @@
 ## 1. Database (Supabase)
 
 1. Create a project at supabase.com. London (`eu-west-2`) is the closest region to South Africa on the standard list.
-2. In the SQL editor, run each file in `supabase/migrations` in number order, then `supabase/seed.sql`. Run each one once.
+2. In the SQL editor, run each file in `supabase/migrations` in number order, then `supabase/seed.sql`, then `supabase/demo-content.sql` for Studio411's own menu and photos. Run each one once.
 3. Under **Authentication > URL configuration**, set **Site URL** to your shop address and add `https://YOUR-ADDRESS/auth/confirm` to the redirect list. Without this, links in sign-up emails go to the wrong place.
 4. Under **Authentication > Emails**, connect your own email sender (SMTP). Supabase's built-in sender is for testing only and stops after a few emails an hour.
 

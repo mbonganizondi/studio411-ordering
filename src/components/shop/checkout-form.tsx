@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { rand } from "@/lib/format";
+import { SUNDAY_NOTE, isSunday, rand } from "@/lib/format";
 import type { PaymentMethod, Zone } from "@/lib/types";
 import { cartActions, useCart } from "./cart-store";
 import { goPay } from "./go-pay";
@@ -56,10 +56,10 @@ export function CheckoutForm(x: Props) {
         <div className="space-y-4"><Field name="name" label="Name" autoComplete="name" defaultValue={x.profile.name} error={fields.name} /><div className="grid gap-4 sm:grid-cols-2"><Field name="phone" label="Mobile number" type="tel" autoComplete="tel" defaultValue={x.profile.phone} error={fields.phone} /><Field name="email" label="Email" type="email" autoComplete="email" defaultValue={x.profile.email} error={fields.email} hint="For your confirmation and updates." /></div></div></section>
       <section><h2 className="mb-4 text-2xl">Payment</h2><div className="space-y-2">{methods.map(([m, t, d]) => <label key={m} className={`flex min-h-14 items-center gap-3 rounded-sm border-2 px-4 py-2 ${chosen === m ? "border-ink bg-mist" : "border-line"}`}><input type="radio" name="method" className="size-5 accent-ink" checked={chosen === m} onChange={() => setMethod(m)} /><span><b>{t}</b>{d && <span className="block text-sm text-ink-soft">{d}</span>}</span></label>)}</div></section>
     </form>
-    <aside className="self-start lg:sticky lg:top-24"><div className="border-t-8 border-ink bg-mist p-5"><div className="flex items-baseline justify-between"><h2 className="text-xl">Your order</h2><Link className="link text-sm" href="/cart">Edit</Link></div>
+    <aside className="self-start lg:sticky lg:top-24"><div className="border-t-4 border-ink bg-mist p-5"><div className="flex items-baseline justify-between"><h2 className="text-xl">Your order</h2><Link className="link text-sm" href="/cart">Edit</Link></div>
       <ul className="my-4 space-y-2 border-b border-ink/20 pb-4">{c.items.map((i, n) => <li key={i.key} className="flex justify-between gap-4 text-[.97rem]"><span>{i.quantity} × {i.name}{i.optionLabels.length > 0 && <span className="block text-sm text-ink-soft">{i.optionLabels.join(", ")}</span>}</span><span className="tabular-nums">{rand(q?.lines[n]?.line_total_cents ?? i.quantity * i.unitCents)}</span></li>)}</ul>
       <div className="mb-4"><PromoBox key={c.promo} promo={c.promo} q={q} /></div><div className={loading ? "opacity-60" : ""} aria-live="polite"><Totals q={q} fulfilment={c.fulfilment} /></div>
-      {q?.zone && <p className="mt-3 text-sm">Arrives about {q.zone.eta_min} to {q.zone.eta_max} minutes after the kitchen accepts it.</p>}</div>
+      {c.items.some((i) => isSunday(i.slug)) ? <p className="mt-3 text-sm font-medium">{SUNDAY_NOTE}</p> : q?.zone && <p className="mt-3 text-sm">Arrives about {q.zone.eta_min} to {q.zone.eta_max} minutes after the kitchen accepts it.</p>}</div>
       {(error || problem) && <p className="notice notice-bad mt-4" role="alert">{error || problem}</p>}
       {!problem && blockers.filter((b) => b.code !== "promo").map((b) => <p key={b.message} className="notice notice-bad mt-4" role="alert">{b.message}</p>)}
       <button form="checkout" className="btn btn-main mt-4 min-h-14 w-full text-lg" disabled={busy || loading || !q?.ok || !chosen}>{busy ? "Placing your order" : chosen === "online" && q?.total_cents ? `Pay ${rand(q.total_cents)}` : "Place order"}</button>

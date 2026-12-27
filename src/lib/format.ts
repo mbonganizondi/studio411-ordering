@@ -18,3 +18,7 @@ export const ALLERGENS = ["celery", "crustaceans", "egg", "fish", "gluten", "mil
 
 export const waLink = (n: string, text = "") => { const d = n.replace(/\D/g, "").replace(/^0/, "27"); return `https://wa.me/${d}${text ? "?text=" + encodeURIComponent(text) : ""}`; };
 export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+
+/** Sunday meals are cooked for one day a week, so minutes-based delivery times don't apply to them. */
+export const isSunday = (slug: string) => slug.startsWith("sunday-");
+export const SUNDAY_NOTE = "Delivered on Sunday. Order by Friday so we can get everything cooking.";

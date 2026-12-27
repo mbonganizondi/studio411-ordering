@@ -10,7 +10,7 @@ export async function launchChecklist() {
   const [p, z, c, l, img, al] = await Promise.all([n("products"), n("delivery_zones"), db.from("settings").select("value").eq("key", "confirmations").maybeSingle(), getLocations(), db.from("product_images").select("product_id").eq("is_placeholder", true), db.from("location_alerts").select("location_id,order_email")]);
   const conf = (c.data?.value ?? {}) as Record<string, boolean>, active = l.filter((x) => x.is_active);
   return [
-    { done: p === 0, text: p ? `Replace ${p} sample menu items` : "Menu is real", href: "/admin/menu" },
+    { done: p === 0, text: p ? `Confirm the price of ${p} menu items` : "Prices confirmed", href: "/admin/menu" },
     { done: !img.data?.length, text: img.data?.length ? `Add photos to ${img.data.length} items` : "Photos added", href: "/admin/menu" },
     { done: z === 0 && (!!conf.zones || z === 0), text: z ? `Replace ${z} sample delivery zones` : "Delivery zones are real", href: "/admin/delivery" },
     { done: !!conf.hours, text: "Confirm opening hours", href: "/admin/delivery", confirm: "hours" as const },

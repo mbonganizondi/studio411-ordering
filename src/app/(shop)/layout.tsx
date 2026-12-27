@@ -17,9 +17,9 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const s = await getStorefront(), l = s.location, brand = s.settings.brand;
   return <div className="flex min-h-dvh flex-col">
     <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
-    {env.paymentProvider === "test" && <p className="bg-chilli px-4 py-1.5 text-center text-sm font-semibold text-white">Test shop. No real payments or deliveries.</p>}
-    <header className="sticky top-0 z-40 border-b border-ink/15 bg-yolk"><div className="wrap flex min-h-16 items-center gap-2 sm:gap-6">
-      <Link href="/" className="text-[1.3rem] sm:text-[1.7rem]" aria-label="Studio411 home"><Wordmark /></Link>
+    {env.paymentProvider === "test" && <p className="bg-chilli px-4 py-1.5 text-center text-sm font-semibold text-white">Demo shop. No real payments or deliveries.</p>}
+    <header className="sticky top-0 z-40 bg-ink text-white"><div className="wrap flex min-h-16 items-center gap-2 sm:gap-6">
+      <Link href="/" className="flex items-center text-[1.2rem] sm:text-[1.45rem]" aria-label="Studio411 home"><Wordmark /></Link>
       <nav className="ml-auto flex items-center font-semibold" aria-label="Main">
         {[["/menu", "Menu"], ["/track", "Track"]].map(([h, t]) => <Link key={h} href={h} className={`px-1.5 py-3 text-[.95rem] decoration-2 underline-offset-4 hover:underline sm:px-3 sm:text-base ${h === "/track" ? "max-[374px]:hidden" : ""}`}>{t}</Link>)}
         <Link href="/account" className="grid min-h-11 min-w-10 place-items-center decoration-2 underline-offset-4 hover:underline sm:px-3" aria-label="Account"><User size={21} className="sm:hidden" aria-hidden /><span className="hidden sm:inline">Account</span></Link></nav>
@@ -27,7 +27,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       {s.locations.length > 1 && l && <div className="wrap flex items-center gap-2 pb-2"><LocationPicker locations={s.locations} current={l.slug} /></div>}
     </header>
     <main id="main" className="flex-1">{children}</main>
-    <footer className="mt-20 bg-ink text-white"><div className="wrap grid gap-10 py-12 md:grid-cols-3">
+    <footer className="mt-20 bg-ink text-white"><div aria-hidden className="plank h-3" /><div className="wrap grid gap-10 py-12 md:grid-cols-3">
       <div><Wordmark className="text-2xl" /><p className="mt-4 max-w-xs text-white/85">{brand?.about}</p></div>
       {l && <div><h2 className="text-lg">{l.name}</h2><address className="mt-2 not-italic text-white/85">{[l.address, l.suburb, l.postal_code].filter(Boolean).join(", ")}</address>
         <ul className="mt-3 space-y-1">{l.phone && <li><a className="link" href={`tel:${l.phone}`}>{l.phone}</a></li>}{l.whatsapp && <li><a className="link" href={waLink(l.whatsapp)}>WhatsApp us</a></li>}{l.email && <li><a className="link" href={`mailto:${l.email}`}>{l.email}</a></li>}

@@ -17,7 +17,7 @@ export type Location = {
 export type Storefront = {
   location: Location | null; locations: { id: string; slug: string; name: string; address: string | null; suburb: string | null }[];
   zones: Zone[]; categories: { id: string; slug: string; name: string; description: string | null }[]; products: Product[];
-  settings: { brand?: { name: string; tagline: string; about: string; instagram: string; facebook: string }; payment_methods?: Record<PaymentMethod, boolean> };
+  settings: { brand?: { name: string; tagline: string; about: string; instagram: string; facebook: string; intro?: string; hero_image?: string; catering_image?: string }; payment_methods?: Record<PaymentMethod, boolean> };
   banners: { id: string; title: string; body: string | null; link_url: string | null; link_label: string | null }[];
   testimonials: { id: string; author: string; quote: string; source: string | null }[];
 };

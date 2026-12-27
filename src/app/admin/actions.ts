@@ -132,7 +132,8 @@ export async function saveSettings(_: FormState, f: FormData): Promise<FormState
   const db = await userClient(), url = (v: string) => (!v || /^https:\/\//.test(v)); if (!url(s(f, "instagram")) || !url(s(f, "facebook"))) return { error: "Social links must start with https://" };
   const methods = { online: f.get("online") === "on", cash_on_collection: f.get("cash_on_collection") === "on", manual_eft: f.get("manual_eft") === "on" };
   if (!Object.values(methods).some(Boolean)) return { error: "Keep at least one payment method on." }; if (methods.manual_eft && !s(f, "eft")) return { error: "Add your bank details before turning on manual EFT." };
-  for (const [key, value] of [["brand", { name: "Studio411", tagline: s(f, "tagline").slice(0, 80), about: s(f, "about").slice(0, 400), instagram: s(f, "instagram"), facebook: s(f, "facebook") }], ["payment_methods", methods], ["eft_details", { text: s(f, "eft").slice(0, 600) }]] as const) {
+  const { data: old } = await db.from("settings").select("value").eq("key", "brand").maybeSingle();
+  for (const [key, value] of [["brand", { ...(old?.value ?? {}), name: "Studio411", intro: s(f, "intro").slice(0, 240), tagline: s(f, "tagline").slice(0, 80), about: s(f, "about").slice(0, 400), instagram: s(f, "instagram"), facebook: s(f, "facebook") }], ["payment_methods", methods], ["eft_details", { text: s(f, "eft").slice(0, 600) }]] as const) {
     const { data, error } = await db.from("settings").update({ value }).eq("key", key).select("key"); if (error || !data?.length) return { error: error ? friendly(error) : "You don't have permission to do that." }; }
   refresh(); return { ok: "Settings saved." };
 }
