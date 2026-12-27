@@ -1,0 +1,2 @@
+export const metadata = { title: "Offline" };
+export default function Offline() { return <main className="grid min-h-dvh place-items-center bg-yolk p-6"><div className="max-w-md"><h1 className="counter pb-4">You&apos;re offline</h1><p className="mt-4">Your cart is safe on this phone. Reconnect to see the menu and place your order.</p><a href="/" className="btn btn-main mt-6">Try again</a></div></main>; }

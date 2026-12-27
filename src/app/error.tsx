@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { reset: () => void }) { return <main className="grid min-h-[70dvh] place-items-center p-6"><div className="max-w-md"><h1 className="counter pb-4">This page didn&apos;t load</h1><p className="mt-4">Your cart is safe. If you were paying, check your email or track your order before trying again.</p><div className="mt-6 flex gap-3"><button className="btn btn-main" onClick={reset}>Try again</button><a className="btn btn-line" href="/track">Track an order</a></div></div></main>; }

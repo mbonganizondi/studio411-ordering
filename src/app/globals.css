@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@theme {
+  /* Brand colours. Studio411's own values were not available; change them here and the whole app follows. */
+  --color-yolk: #ffc524; --color-yolk-deep: #f0ae00;
+  --color-ink: #35102b; --color-ink-soft: #6f5a69; --color-line: #e0d8e2; --color-mist: #f3f0f4;
+  --color-chilli: #c93218; --color-leaf: #2f6b3a; --color-leaf-soft: #dcefdf; --color-chilli-soft: #fbe3dd;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --radius-sm: 3px; --radius-md: 5px; --radius-lg: 8px;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 8.5rem; }
+  body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-stretch: 118%; font-weight: 780; line-height: 1.08; letter-spacing: -0.018em; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); } h2 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.35rem); } h3 { font-size: 1.125rem; font-stretch: 108%; line-height: 1.2; letter-spacing: -0.005em; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+  button, [role="button"], summary, select, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  /* The counter: the underscore from Eat_Out, as the surface food sits on. */
+  .counter { border-bottom: 8px solid var(--color-ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .7rem 1.35rem; border-radius: var(--radius-sm); font-weight: 720; font-stretch: 106%; line-height: 1.1; text-align: center; border: 2px solid transparent; transition: background-color .12s, color .12s; }
+  .btn:disabled { opacity: .5; }
+  .btn-main { background: var(--color-ink); color: #fff; } .btn-main:hover:not(:disabled) { background: #531c44; }
+  .btn-yolk { background: var(--color-yolk); color: var(--color-ink); } .btn-yolk:hover:not(:disabled) { background: var(--color-yolk-deep); }
+  .btn-line { border-color: var(--color-ink); background: #fff; } .btn-line:hover:not(:disabled) { background: var(--color-mist); }
+  .btn-danger { border-color: var(--color-chilli); color: var(--color-chilli); background: #fff; } .btn-danger:hover:not(:disabled) { background: var(--color-chilli-soft); }
+  .btn-sm { min-height: 2.5rem; padding: .4rem .9rem; font-size: .9375rem; }
+  .field { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; border: 2px solid #a797a3; border-radius: var(--radius-sm); background: #fff; font-size: 1rem; }
+  .field:focus { border-color: var(--color-ink); outline: 2px solid var(--color-yolk); } .field[aria-invalid="true"] { border-color: var(--color-chilli); }
+  .field-sm { min-height: 2.5rem; padding: .35rem .6rem; font-size: .9375rem; }
+  .label { display: block; font-weight: 650; margin-bottom: .3rem; font-size: .975rem; }
+  .hint { color: var(--color-ink-soft); font-size: .9rem; }
+  .link { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; font-weight: 600; } .link:hover { text-decoration-color: var(--color-chilli); }
+  .tag { display: inline-block; padding: .1rem .5rem; border-radius: var(--radius-sm); font-size: .8125rem; font-weight: 650; line-height: 1.5; background: var(--color-mist); }
+  .notice { padding: .8rem 1rem; border-left: 6px solid var(--color-ink); background: var(--color-mist); }
+  .notice-bad { border-color: var(--color-chilli); background: var(--color-chilli-soft); } .notice-good { border-color: var(--color-leaf); background: var(--color-leaf-soft); }
+  .no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+}
+@media print { .no-print { display: none !important; } body { font-size: 12pt; } }
